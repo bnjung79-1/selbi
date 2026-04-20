@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#a8451d" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="설비보전기사" />
+  <title>설비보전기사 D-Day · 병노</title>
+
+  <link rel="manifest" href='data:application/manifest+json;utf8,{"name":"설비보전기사 D-Day","short_name":"설비보전기사","start_url":".","display":"standalone","background_color":"%23f4ede2","theme_color":"%23a8451d","icons":[]}' />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@400;700;800&display=swap" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/variable/pretendardvariable-dynamic-subset.min.css" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg: #f4ede2;
+      --bg-card: #fbf6ec;
+      --ink: #221811;
+      --ink-soft: #6b5a48;
+      --ink-muted: #9a8a75;
+      --accent: #a8451d;
+      --accent-deep: #7a2e11;
+      --accent-soft: #e8d5c4;
+      --success: #2d5a3d;
+      --line: #d9cdb9;
+      --line-soft: #ece3d0;
+      --today: #b57514;
+      --today-bg: #f8ebd4;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    html, body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, sans-serif;
+      min-height: 100vh;
+      overscroll-behavior: none;
+      line-height: 1.5;
+    }
+
+    body {
+      background-image:
+        radial-gradient(at 15% 8%, rgba(168, 69, 29, 0.05) 0%, transparent 45%),
+        radial-gradient(at 85% 92%, rgba(45, 90, 61, 0.035) 0%, transparent 50%);
+      background-attachment: fixed;
+      padding-top: env(safe-area-inset-top);
+      padding-bottom: env(safe-area-inset-bottom);
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.35;
+      z-index: 1;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.4 0 0 0 0 0.3 0 0 0 0 0.2 0 0 0 0.08 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    .app {
+      position: relative;
+      z-index: 2;
+      max-width: 560px;
+      margin: 0 auto;
+      padding: 24px 20px 48px;
+    }
+
+    .hero {
+      padding: 20px 0 24px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 28px;
+    }
+
+    .brand {
+      font-family: "Nanum Myeongjo", serif;
+      font-size: 12px;
+      letter-spacing: 0.35em;
+      color: var(--ink-muted);
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .title {
+      font-family: "Nanum Myeongjo", serif;
+      font-size: 30px;
+      font-weight: 800;
+      color: var(--ink);
+      line-height: 1.25;
+      letter-spacing: -0.01em;
+      margin-bottom: 4px;
+    }
+
+    .title .highlight { color: var(--accent); }
+
+    .subtitle {
+      font-family: "Nanum Myeongjo", serif;
+      font-size: 14px;
+      color: var(--ink-soft);
+      font-style: italic;
+    }
+
+    .d-day-row {
+      display: flex;
+      align-items: baseline;
+      gap: 14px;
+      margin-top: 20px;
+    }
+
+    .d-day {
+      font-family: "Nanum Myeongjo", serif;
+      font-size: 68px;
+      font-weight: 800;
+      color: var(--accent);
+      line-height: 0.9;
+      letter-spacing: -0.04em;
+    }
+
+    .d-day-label {
+      font-size: 13px;
+      color: var(--ink-soft);
+      line-height: 1.5;
+    }
+
+    .d-day-label strong { color: var(--ink); font-weight: 700; font-size: 14px; }
+
+    .progress-section { margin: 22px 0 0; }
+    .progress-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 10px;
+    }
+    .progress-label {
+      font-size: 12px;
+      color: var(--ink-soft);
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+    }
+    .progress-value {
+      font-family: "Nanum Myeongjo", serif;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .progress-value .count { color: var(--accent); }
+    .progress-bar {
+      height: 7px;
+      background: var(--accent-soft);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent) 0%, var(--accent-deep) 100%);
+      border-radius: 4px;
+      transition: width 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+      box-shadow: 0 0 8px rgba(168, 69, 29, 0.35);
+    }
+
+    .today-card {
+      background: linear-gradient(155deg, var(--today-bg) 0%, #fdf3dd 100%);
+      border: 1px solid #e8c88a;
+      border-radius: 18px;
+      padding: 22px 20px 20px;
+      margin-bottom: 32px;
+      box-shadow: 0 1px 2px rgba(181, 117, 20, 0.1), 0 10px 28px rgba(181, 117, 20, 0.1);
+      position: relative;
+      overflow: hidden;
+    }
+    .today-card::before {
+      content: "TODAY";
+      position: absolute;
+      top: 14px; right: 16px;
+      font-family: "Nanum Myeongjo", serif;
+      font-size: 10px;
+      font-weight: 800;
+      color: var(--today);
+      letter-spacing: 0.25em;
+      padding: 4px 10px;
+      border: 1px solid var(--today);
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.5);
+    }
+    .today-date {
+      font-size: 11px;
+      color: var(--ink-soft);
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+    .today-task {
+      font-size: 17px;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.5;
+      margin-bottom: 18px;
+      padding-right: 56px;
+      word-break: keep-all;
+    }
+    .today-check-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--accent);
+      color: #fff;
+      padding: 11px 22px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.15s, background 0.25s;
+      font-family: inherit;
+    }
+    .today-check-btn:active { transform: scale(0.96); }
+    .today-check-btn.done { background: var(--success); }
+
+    .section-heading {
+      font-family: "Nanum Myeongjo", serif;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--ink-soft);
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      margin: 0 0 18px 4px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .section-heading::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--line);
+    }
+
+    .week {
+      background: var(--bg-card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      margin-bottom: 14px;
+      overflow: hidden;
+    }
+    .week.has-open { box-shadow: 0 2px 14px rgba(34, 24, 17, 0.06); }
+    .week-head {
+      display: flex;
+      align-items: center;
+      padding: 16px 18px;
+      cursor: pointer;
+      gap: 14px;
+      user-select: none;
+    }
+    .week-num {
+      font-family: "Nanum Myeongjo", serif;
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--accent);
+      line-height: 1;
+      min-width: 40px;
+    }
+    .week-info { flex: 1; min-width: 0; }
+    .week-title { font-size: 15px; font-weight: 700; color: var(--ink); margin-bottom: 2px; }
+    .week-meta { font-size: 11px; color: var(--ink-muted); letter-spacing: 0.05em; }
+    .week-ratio {
+      font-family: "Nanum Myeongjo", serif;
+      font-weight: 700;
+      color: var(--accent);
+      font-size: 15px;
+    }
+    .chevron {
+      font-size: 18px;
+      color: var(--ink-muted);
+      transition: transform 0.25s;
+      margin-left: 4px;
+    }
+    .week-head.open .chevron { transform: rotate(90deg); }
+
+    .week-body {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .week-body.open { max-height: 1400px; }
+    .week-inner { padding: 4px 18px 12px; border-top: 1px solid var(--line-soft); }
+
+    .day {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 14px 0;
+      border-bottom: 1px dashed var(--line-soft);
+      cursor: pointer;
+    }
+    .day:last-child { border-bottom: none; }
+    .day-check {
+      width: 22px;
+      height: 22px;
+      border: 2px solid var(--line);
+      border-radius: 6px;
+      background: #fff;
+      flex-shrink: 0;
+      margin-top: 2px;
+      position: relative;
+      transition: all 0.2s;
+    }
+    .day.done .day-check {
+      background: var(--success);
+      border-color: var(--success);
+    }
+    .day.done .day-check::after {
+      content: "";
+      position: absolute;
+      left: 5px; top: 1px;
+      width: 6px;
+      height: 11px;
+      border: solid #fff;
+      border-width: 0 2.5px 2.5px 0;
+      transform: rotate(45deg);
+      animation: pop 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    @keyframes pop {
+      0% { transform: rotate(45deg) scale(0); opacity: 0; }
+      60% { transform: rotate(45deg) scale(1.35); opacity: 1; }
+      100% { transform: rotate(45deg) scale(1); }
+    }
+    .day-content { flex: 1; min-width: 0; }
+    .day-date {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 3px;
+    }
+    .day-num {
+      font-family: "Nanum Myeongjo", serif;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .day-dow {
+      font-size: 10px;
+      color: var(--ink-muted);
+      padding: 2px 8px;
+      background: var(--line-soft);
+      border-radius: 10px;
+      letter-spacing: 0.05em;
+    }
+    .day-dow.weekend { color: var(--accent); background: var(--accent-soft); }
+    .day-task {
+      font-size: 13.5px;
+      color: var(--ink-soft);
+      line-height: 1.55;
+      word-break: keep-all;
+    }
+    .day.done .day-task {
+      color: var(--ink-muted);
+      text-decoration: line-through;
+      text-decoration-color: var(--line);
+    }
+    .day.today-item .day-num { color: var(--today); }
+    .day.today-item {
+      background: linear-gradient(90deg, var(--today-bg) 0%, transparent 70%);
+      margin: 0 -18px;
+      padding-left: 18px;
+      padding-right: 18px;
+    }
+
+    .footer {
+      text-align: center;
+      margin-top: 40px;
+      padding-top: 24px;
+      border-top: 1px solid var(--line);
+      font-family: "Nanum Myeongjo", serif;
+      font-size: 11px;
+      color: var(--ink-muted);
+      letter-spacing: 0.25em;
+    }
+    .footer-sub {
+      margin-top: 6px;
+      font-family: inherit;
+      font-size: 11px;
+      letter-spacing: 0;
+      font-style: italic;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 32px;
+      left: 50%;
+      transform: translateX(-50%) translateY(120px);
+      background: var(--ink);
+      color: var(--bg);
+      padding: 12px 22px;
+      border-radius: 30px;
+      font-size: 13.5px;
+      font-weight: 600;
+      opacity: 0;
+      transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+      z-index: 100;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+      white-space: nowrap;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media (max-width: 380px) {
+      .d-day { font-size: 56px; }
+      .title { font-size: 26px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="hero">
+      <div class="brand">BYEONGNO'S STUDY · 2026</div>
+      <h1 class="title">설비보전기사 <span class="highlight">필기</span></h1>
+      <div class="subtitle">一日一善, 하루 한 걸음</div>
+
+      <div class="d-day-row">
+        <div class="d-day" id="ddayValue">D-27</div>
+        <div class="d-day-label">
+          시험일<br />
+          <strong>2026. 5. 17. (일)</strong>
+        </div>
+      </div>
+
+      <div class="progress-section">
+        <div class="progress-head">
+          <span class="progress-label">진도</span>
+          <span class="progress-value"><span class="count" id="progressDone">0</span> / <span id="progressTotal">28</span>일 · <span id="progressPct">0</span>%</span>
+        </div>
+        <div class="progress-bar">
+          <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+        </div>
+      </div>
+    </header>
+
+    <div class="today-card" id="todayCard">
+      <div class="today-date" id="todayDate">TODAY</div>
+      <div class="today-task" id="todayTask">—</div>
+      <button class="today-check-btn" id="todayBtn">
+        <span id="todayBtnText">완료 체크하기</span>
+      </button>
+    </div>
+
+    <h2 class="section-heading">4-WEEK PLAN</h2>
+    <div id="weekList"></div>
+
+    <div class="footer">
+      PREPARED FOR BYEONGNO
+      <div class="footer-sub">꾸준함이 실력입니다.</div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">완료!</div>
+
+  <script>
+    const Store = {
+      async get(key) {
+        try { return localStorage.getItem(key); } catch (e) { return null; }
+      },
+      async set(key, value) {
+        try { localStorage.setItem(key, value); } catch (e) {}
+      }
+    };
+
+    const examDate = new Date(2026, 4, 17);
+
+    const plan = [
+      {
+        week: 1, title: '과목 1·2 기본 개념',
+        days: [
+          { d: '04-20', dow: '월', task: '공유압: 유압 기초 (파스칼 원리, 펌프/밸브 종류)' },
+          { d: '04-21', dow: '화', task: '공유압: 공압 기초 (압축기, 공기조정유닛 FRL)' },
+          { d: '04-22', dow: '수', task: '자동제어: 시퀀스, PLC, 센서 기초' },
+          { d: '04-23', dow: '목', task: '용접: 아크/가스/특수용접 분류' },
+          { d: '04-24', dow: '금', task: '용접: 결함, 비파괴검사 (RT·UT·MT·PT)' },
+          { d: '04-25', dow: '토', task: '안전관리 + 산업안전보건법 (암기 집중)' },
+          { d: '04-26', dow: '일', task: '1주차 복습 + 기출 1회분 풀이' }
+        ]
+      },
+      {
+        week: 2, title: '과목 3·4 기본 개념',
+        days: [
+          { d: '04-27', dow: '월', task: '기계요소: 축·베어링·기어·체결요소' },
+          { d: '04-28', dow: '화', task: '기계재료 + 열처리 + 공작법' },
+          { d: '04-29', dow: '수', task: '배관·펌프·송풍기·압축기' },
+          { d: '04-30', dow: '목', task: '설비진단: 진동분석 (FFT, 주파수 해석)' },
+          { d: '05-01', dow: '금', task: '설비진단: 윤활관리, 열화상, 초음파' },
+          { d: '05-02', dow: '토', task: '설비관리: TPM, PM, 신뢰성공학 (MTBF/MTTR)' },
+          { d: '05-03', dow: '일', task: '2주차 복습 + 기출 2회분 풀이' }
+        ]
+      },
+      {
+        week: 3, title: '과년도 집중 회독',
+        days: [
+          { d: '05-04', dow: '월', task: '2023년 1·2회 기출' },
+          { d: '05-05', dow: '화', task: '2023년 3회 기출 + 오답정리 (어린이날)' },
+          { d: '05-06', dow: '수', task: '2024년 1회 기출' },
+          { d: '05-07', dow: '목', task: '2024년 2회 기출' },
+          { d: '05-08', dow: '금', task: '2024년 3회 기출' },
+          { d: '05-09', dow: '토', task: '2025년 1회 + 2회 기출' },
+          { d: '05-10', dow: '일', task: '2025년 3회 + 오답노트 정리' }
+        ]
+      },
+      {
+        week: 4, title: '마무리 & 실전',
+        days: [
+          { d: '05-11', dow: '월', task: '오답노트 1회독' },
+          { d: '05-12', dow: '화', task: '취약 과목 집중 (공유압/용접)' },
+          { d: '05-13', dow: '수', task: '취약 과목 집중 (기계설비/설비진단)' },
+          { d: '05-14', dow: '목', task: 'CBT 모의고사 1회 (시간 맞춰)' },
+          { d: '05-15', dow: '금', task: 'CBT 모의고사 2회 + 공식 암기 최종' },
+          { d: '05-16', dow: '토', task: '가볍게 암기 정리, 일찍 취침 🛌' },
+          { d: '05-17', dow: '일', task: '🎯 시험일 — 준비물·시간·장소 확인' }
+        ]
+      }
+    ];
+
+    let checked = new Set();
+    const STORE_KEY = 'seolbi2026-checked';
+
+    function todayKey() {
+      const n = new Date();
+      return `${String(n.getMonth() + 1).padStart(2, '0')}-${String(n.getDate()).padStart(2, '0')}`;
+    }
+    const dayIdOf = (wi, di) => `w${wi}-d${di}`;
+
+    function findToday() {
+      const tk = todayKey();
+      for (let wi = 0; wi < plan.length; wi++) {
+        for (let di = 0; di < plan[wi].days.length; di++) {
+          if (plan[wi].days[di].d === tk) return { wi, di, day: plan[wi].days[di] };
+        }
+      }
+      return null;
+    }
+
+    function computeDDay() {
+      const now = new Date();
+      now.setHours(0, 0, 0, 0);
+      const e = new Date(examDate); e.setHours(0, 0, 0, 0);
+      return Math.round((e - now) / (1000 * 60 * 60 * 24));
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => t.classList.remove('show'), 1800);
+    }
+
+    const saveState = () => Store.set(STORE_KEY, JSON.stringify([...checked]));
+    async function loadState() {
+      const raw = await Store.get(STORE_KEY);
+      if (raw) {
+        try { checked = new Set(JSON.parse(raw)); } catch (e) {}
+      }
+    }
+
+    function updateProgress() {
+      const total = plan.reduce((s, w) => s + w.days.length, 0);
+      const done = checked.size;
+      const pct = total === 0 ? 0 : Math.round((done / total) * 100);
+      document.getElementById('progressDone').textContent = done;
+      document.getElementById('progressTotal').textContent = total;
+      document.getElementById('progressPct').textContent = pct;
+      document.getElementById('progressFill').style.width = pct + '%';
+    }
+
+    function renderToday() {
+      const t = findToday();
+      if (!t) {
+        document.getElementById('todayDate').textContent = '';
+        document.getElementById('todayTask').innerHTML = '오늘은 학습 계획이 없습니다.';
+        document.getElementById('todayBtn').style.display = 'none';
+        return;
+      }
+      const id = dayIdOf(t.wi, t.di);
+      const done = checked.has(id);
+      const n = new Date();
+      const dayNames = ['일', '월', '화', '수', '목', '금', '토'];
+      const dateStr = `${n.getMonth() + 1}월 ${n.getDate()}일 ${dayNames[n.getDay()]}요일`;
+      document.getElementById('todayDate').textContent = dateStr;
+      document.getElementById('todayTask').textContent = t.day.task;
+      const btn = document.getElementById('todayBtn');
+      btn.style.display = '';
+      btn.classList.toggle('done', done);
+      document.getElementById('todayBtnText').textContent = done ? '✓ 완료' : '완료 체크하기';
+      btn.onclick = async () => {
+        if (checked.has(id)) {
+          checked.delete(id);
+          showToast('체크 해제');
+        } else {
+          checked.add(id);
+          showToast('오늘도 잘 했어요 🔥');
+          if (navigator.vibrate) navigator.vibrate(25);
+        }
+        await saveState();
+        renderAll();
+      };
+    }
+
+    function renderWeeks() {
+      const box = document.getElementById('weekList');
+      box.innerHTML = '';
+      const tk = todayKey();
+      plan.forEach((w, wi) => {
+        const doneInWeek = w.days.filter((_, di) => checked.has(dayIdOf(wi, di))).length;
+        const firstDay = w.days[0].d.replace('-', '.');
+        const lastDay = w.days[w.days.length - 1].d.replace('-', '.');
+        const isCurrentWeek = w.days.some(d => d.d === tk);
+        const weekEl = document.createElement('div');
+        weekEl.className = 'week' + (isCurrentWeek ? ' has-open' : '');
+        weekEl.innerHTML = `
+          <div class="week-head ${isCurrentWeek ? 'open' : ''}">
+            <div class="week-num">${w.week}주</div>
+            <div class="week-info">
+              <div class="week-title">${w.title}</div>
+              <div class="week-meta">${firstDay} ~ ${lastDay}</div>
+            </div>
+            <div class="week-ratio">${doneInWeek}/${w.days.length}</div>
+            <div class="chevron">›</div>
+          </div>
+          <div class="week-body ${isCurrentWeek ? 'open' : ''}">
+            <div class="week-inner">
+              ${w.days.map((d, di) => {
+                const id = dayIdOf(wi, di);
+                const done = checked.has(id);
+                const isToday = d.d === tk;
+                const isWeekend = d.dow === '토' || d.dow === '일';
+                return `
+                  <div class="day ${done ? 'done' : ''} ${isToday ? 'today-item' : ''}" data-id="${id}">
+                    <div class="day-check"></div>
+                    <div class="day-content">
+                      <div class="day-date">
+                        <span class="day-num">${d.d.replace('-', '.')}</span>
+                        <span class="day-dow ${isWeekend ? 'weekend' : ''}">${d.dow}</span>
+                      </div>
+                      <div class="day-task">${d.task}</div>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        `;
+        box.appendChild(weekEl);
+      });
+
+      box.querySelectorAll('.week-head').forEach(head => {
+        head.addEventListener('click', () => {
+          const body = head.nextElementSibling;
+          const week = head.parentElement;
+          head.classList.toggle('open');
+          body.classList.toggle('open');
+          week.classList.toggle('has-open', body.classList.contains('open'));
+        });
+      });
+
+      box.querySelectorAll('.day').forEach(el => {
+        el.addEventListener('click', async (e) => {
+          e.stopPropagation();
+          const id = el.dataset.id;
+          if (checked.has(id)) {
+            checked.delete(id);
+          } else {
+            checked.add(id);
+            if (navigator.vibrate) navigator.vibrate(25);
+          }
+          await saveState();
+          renderAll();
+        });
+      });
+    }
+
+    function renderAll() {
+      updateProgress();
+      renderToday();
+      renderWeeks();
+      const d = computeDDay();
+      document.getElementById('ddayValue').textContent = d > 0 ? `D-${d}` : (d === 0 ? 'D-DAY' : `D+${-d}`);
+    }
+
+    (async function init() {
+      await loadState();
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
